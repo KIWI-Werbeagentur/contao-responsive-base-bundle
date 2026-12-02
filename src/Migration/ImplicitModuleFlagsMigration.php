@@ -26,11 +26,14 @@ use Kiwi\Contao\CmxBundle\DataContainer\PaletteManipulatorExtended;
  * the rows enabled here, so turning the toggle on does not wrap list items that never were.
  *
  * Wrapper modules are left to {@see ObsoleteIncluderSettingsMigration}: they never rendered their
- * own settings at all. Runs only on the upgrade from 1.0 ({@see DetectsUpgradeFrom10Trait}), so a
+ * own settings at all. Fragment modules keep their children toggle as it is: 1.0 never rendered
+ * their children settings ({@see DetectsFragmentModulesTrait}), so enabling it would add classes
+ * they never had. Runs only on the upgrade from 1.0 ({@see DetectsUpgradeFrom10Trait}), so a
  * toggle switched off deliberately afterwards stays off.
  */
 class ImplicitModuleFlagsMigration extends AbstractMigration
 {
+    use DetectsFragmentModulesTrait;
     use DetectsUpgradeFrom10Trait;
 
     private const WRAPPER_TYPES = ['root_page_dependent_modules', 'languageDependentModule', 'dynamicModule'];
@@ -136,6 +139,7 @@ class ImplicitModuleFlagsMigration extends AbstractMigration
         $this->framework->initialize();
         Controller::loadDataContainer('tl_module');
         $arrContainerTypes = array_keys($GLOBALS['responsive']['tl_module']['includePalettes']['container'] ?? []);
+        $arrFragmentTypes = self::getFragmentModuleTypes();
         $objPalettes = PaletteManipulatorExtended::create();
 
         foreach ($rows as $row) {
@@ -154,6 +158,7 @@ class ImplicitModuleFlagsMigration extends AbstractMigration
             }
 
             if (self::isOff($row['addResponsiveChildren']) && self::holdsAny($row, $arrChildrenFields)
+                && !\in_array($strType, $arrFragmentTypes, true)
                 && ($objPalettes->hasField($strType, 'tl_module', 'addResponsiveChildren') || \in_array($strType, $arrContainerTypes, true))
             ) {
                 $this->arrTargets['children'][] = (int) $row['id'];

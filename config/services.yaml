@@ -20,6 +20,10 @@ services:
     arguments:
       - '@database_connection'
       - '@contao.framework'
+  Kiwi\Contao\ResponsiveBaseBundle\Migration\FragmentModuleIncludeChildrenMigration:
+    arguments:
+      - '@database_connection'
+      - '@contao.framework'
   Kiwi\Contao\ResponsiveBaseBundle\Service\ResponsiveBreakpoints:
     arguments:
       $responsiveFrontendService: '@kiwi.contao.responsive.frontend'
