@@ -26,9 +26,9 @@ use Kiwi\Contao\CmxBundle\DataContainer\PaletteManipulatorExtended;
  * the rows enabled here, so turning the toggle on does not wrap list items that never were.
  *
  * Wrapper modules are left to {@see ObsoleteIncluderSettingsMigration}: they never rendered their
- * own settings at all. Fragment modules keep their children toggle as it is: 1.0 never rendered
- * their children settings ({@see DetectsFragmentModulesTrait}), so enabling it would add classes
- * they never had. Runs only on the upgrade from 1.0 ({@see DetectsUpgradeFrom10Trait}), so a
+ * own settings at all. Fragment modules keep both toggles as they are: 1.0 never rendered their
+ * column or children settings ({@see DetectsFragmentModulesTrait}), so enabling a toggle would add
+ * classes they never had, from values hidden behind a toggle someone switched off. Runs only on the upgrade from 1.0 ({@see DetectsUpgradeFrom10Trait}), so a
  * toggle switched off deliberately afterwards stays off.
  */
 class ImplicitModuleFlagsMigration extends AbstractMigration
@@ -152,6 +152,7 @@ class ImplicitModuleFlagsMigration extends AbstractMigration
 
             // Same applicability conditions as 1.0's getFrontendModule hook
             if (self::isOff($row['addResponsive']) && self::holdsAny($row, $arrColumnFields)
+                && !\in_array($strType, $arrFragmentTypes, true)
                 && $objPalettes->hasField($strType, 'tl_module', 'addResponsive')
             ) {
                 $this->arrTargets['columns'][] = (int) $row['id'];
