@@ -13,6 +13,7 @@ use Kiwi\Contao\ResponsiveBaseBundle\KiwiResponsiveBaseBundle;
 use Symfony\Component\Config\Loader\LoaderInterface;
 use Symfony\Component\Config\Loader\LoaderResolverInterface;
 use Symfony\Component\HttpKernel\KernelInterface;
+use Terminal42\ConditionalformfieldsBundle\Terminal42ConditionalformfieldsBundle;
 
 class Plugin implements BundlePluginInterface, RoutingPluginInterface, ConfigPluginInterface
 {
@@ -25,7 +26,9 @@ class Plugin implements BundlePluginInterface, RoutingPluginInterface, ConfigPlu
             BundleConfig::create(KiwiResponsiveBaseBundle::class)
                 ->setLoadAfter([
                     ContaoCoreBundle::class,
-                    KiwiDesignerBundle::class
+                    KiwiDesignerBundle::class,
+                    // Both ship a complete form_fieldsetStart template; ours renders the cff condition too
+                    Terminal42ConditionalformfieldsBundle::class,
                 ]),
         ];
     }

@@ -1,6 +1,6 @@
 {% set raw = this.class|default %}
 {% set parts = raw|split('data-cff-condition="', 2) %}
-{% set cffCondition = (parts|length > 1) ? parts[1]|split('"', 2)[0] : '' %}
+{% set cffCondition = this.isConditionalFormField|default ? this.conditionalFormFieldCondition|default : ((parts|length > 1) ? parts[1]|split('"', 2)[0] : '') %}
 {% set cleanClasses = parts[0]|replace({'"': ''})|trim %}
 
 {% set fieldsetAttrs = attrs()
