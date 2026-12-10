@@ -205,19 +205,12 @@ class ResponsiveFrontendService implements ResetInterface
         return $this->getResponsiveClasses($strData, 'varAlignSelfClasses', ['resetValue' => ResponsiveConfiguration::FLEX_DEFAULT]);
     }
 
-    public function getSpacingClasses(?string $strData, string $strDirection = "", array $arrOptions = []): array
+    public function getSpacingClasses(?string $strData, string $strDirection = ""): array
     {
-        // Make default 'excludeValues' overwritable, but prefer explicit '$strDirection' parameter (effectively ignoring passed 'direction' option)
-        $arrOptions = array_merge(
-            [
-                'excludeValues' => [ResponsiveConfiguration::SPACING_NO_OP],
-            ],
-            $arrOptions,
-            [
-                'direction' => $strDirection,
-            ],
-        );
-        return $this->getResponsiveClasses($strData, 'varSpacingClasses', $arrOptions);
+        return $this->getResponsiveClasses($strData, 'varSpacingClasses', [
+            'direction'     => $strDirection,
+            'excludeValues' => [ResponsiveConfiguration::SPACING_NO_OP],
+        ]);
     }
 
     /**
@@ -225,9 +218,9 @@ class ResponsiveFrontendService implements ResetInterface
      * system, so this is identical to {@see self::getSpacingClasses()}; a layering
      * bundle (e.g. contao-bootstrap) overrides it to resolve the group partials.
      */
-    public function getGroupSpacingClasses(?string $strData, string $strDirection = "", array $arrOptions = []): array
+    public function getGroupSpacingClasses(?string $strData, string $strDirection = ""): array
     {
-        return $this->getSpacingClasses($strData, $strDirection, $arrOptions);
+        return $this->getSpacingClasses($strData, $strDirection);
     }
 
     /**
@@ -235,17 +228,17 @@ class ResponsiveFrontendService implements ResetInterface
      * Allows {@see self::getAllContainerClasses()} to use the same single-arg spec shape as
      * the other aggregator methods.
      */
-    public function getSpacingTopClasses(?string $strData, array $arrOptions = []): array
+    public function getSpacingTopClasses(?string $strData): array
     {
-        return $this->getSpacingClasses($strData, 't', $arrOptions);
+        return $this->getSpacingClasses($strData, 't');
     }
 
     /**
      * Convenience wrapper around {@see self::getSpacingClasses()} for the bottom direction.
      */
-    public function getSpacingBottomClasses(?string $strData, array $arrOptions = []): array
+    public function getSpacingBottomClasses(?string $strData): array
     {
-        return $this->getSpacingClasses($strData, 'b', $arrOptions);
+        return $this->getSpacingClasses($strData, 'b');
     }
 
     public function getRowClass(): string
