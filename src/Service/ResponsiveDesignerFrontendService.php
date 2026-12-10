@@ -71,6 +71,11 @@ class ResponsiveDesignerFrontendService extends DesignerFrontendService
             }
         }
 
+        // the breakpoint state only lives for this call: left over empty breakpoints (e.g. of an unset
+        // scheme) would otherwise end up in the {{modifiers}} of the next call
+        $this->strBreakpoint = "";
+        $this->arrBreakpoints = [];
+
         return implode(" ", $arrReturn);
     }
 }
