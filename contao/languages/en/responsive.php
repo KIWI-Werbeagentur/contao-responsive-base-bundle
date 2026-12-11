@@ -56,7 +56,7 @@ $GLOBALS['TL_LANG']['responsive']['responsiveFlexDirection'] = [
 ];
 
 $GLOBALS['TL_LANG']['responsive']['responsiveAlignItems'] = [
-    0 => "Element alignment on peripheral axis (per row) <span style=\"color: #7f7f7f\">[align-items]</span>",
+    0 => "Element alignment on peripheral axis (per row/column) <span style=\"color: #7f7f7f\">[align-items]</span>",
     1 => "Define how the elements are aligned vertically (main axis = 'row') or horizontally (main axis = 'column').",
 ];
 

@@ -56,7 +56,7 @@ $GLOBALS['TL_LANG']['responsive']['responsiveFlexDirection'] = [
 ];
 
 $GLOBALS['TL_LANG']['responsive']['responsiveAlignItems'] = [
-    0 => "Elementanordnung an Gegenachse (pro Reihe) <span style=\"color: #7f7f7f\">[align-items]</span>",
+    0 => "Elementanordnung an Gegenachse (pro Zeile/Spalte) <span style=\"color: #7f7f7f\">[align-items]</span>",
     1 => "Geben Sie an, wie die Elemente vertikal (Hauptachse = 'row') oder horizontal (Hauptachse = 'column') ausgerichtet werden sollen.",
 ];
 
