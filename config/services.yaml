@@ -24,6 +24,11 @@ services:
     arguments:
       - '@database_connection'
       - '@contao.framework'
+  Kiwi\Contao\ResponsiveBaseBundle\Migration\ObsoleteFlexValuesMigration:
+    arguments:
+      - '@database_connection'
+      - '@contao.framework'
+      - '@kiwi.contao.responsive.frontend'
   Kiwi\Contao\ResponsiveBaseBundle\Service\ResponsiveBreakpoints:
     arguments:
       $responsiveFrontendService: '@kiwi.contao.responsive.frontend'
