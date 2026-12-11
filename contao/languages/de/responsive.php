@@ -8,18 +8,18 @@ $GLOBALS['TL_LANG']['responsive']['responsive'] = "Responsiv einstellen";
 $GLOBALS['TL_LANG']['responsive']['inherit'] = "- Erben -";
 $GLOBALS['TL_LANG']['responsive']['noOpAfterValue'] = 'Die Option „Keine Abstandseinstellungen“ beim Breakpoint „%s“ hat keine Wirkung: der bei „%s“ gesetzte Wert gilt dort weiter. Bitte „Erben“ oder einen Wert wählen.';
 
-$GLOBALS['TL_LANG']['responsive']['flexDirection']['default'] = "Standard - Horizontal [default]";
+$GLOBALS['TL_LANG']['responsive']['flexDirection']['default'] = "- Standard -";
 $GLOBALS['TL_LANG']['responsive']['flexDirection']['row'] = "Horizontal [row]";
 $GLOBALS['TL_LANG']['responsive']['flexDirection']['column'] = "Vertikal [column]";
 $GLOBALS['TL_LANG']['responsive']['flexDirection']['row-reverse'] = "Horizontal umgekehrt [row-reverse]";
 $GLOBALS['TL_LANG']['responsive']['flexDirection']['column-reverse'] = "Vertikal umgekehrt [column-reverse]";
 
-$GLOBALS['TL_LANG']['responsive']['flexWrap']['default'] = "Standard - Umbrechen [default]";
+$GLOBALS['TL_LANG']['responsive']['flexWrap']['default'] = "- Standard -";
 $GLOBALS['TL_LANG']['responsive']['flexWrap']['wrap'] = "Umbrechen [wrap]";
 $GLOBALS['TL_LANG']['responsive']['flexWrap']['nowrap'] = "Nicht umbrechen [nowrap]";
 $GLOBALS['TL_LANG']['responsive']['flexWrap']['wrap-reverse'] = "Vorne umbrechen [wrap-reverse]";
 
-$GLOBALS['TL_LANG']['responsive']['flexItems']['default'] = "Standard - Wachsend [default]";
+$GLOBALS['TL_LANG']['responsive']['flexItems']['default'] = "- Standard -";
 $GLOBALS['TL_LANG']['responsive']['flexItems']['auto'] = "Automatisch [auto]";
 $GLOBALS['TL_LANG']['responsive']['flexItems']['stretch'] = "Wachsend [stretch]";
 $GLOBALS['TL_LANG']['responsive']['flexItems']['baseline'] = "Grundlinie [baseline]";
@@ -27,7 +27,7 @@ $GLOBALS['TL_LANG']['responsive']['flexItems']['start'] = "Anfang [start]";
 $GLOBALS['TL_LANG']['responsive']['flexItems']['center'] = "Mitte [center]";
 $GLOBALS['TL_LANG']['responsive']['flexItems']['end'] = "Ende [end]";
 
-$GLOBALS['TL_LANG']['responsive']['flexContent']['default'] = "Standard - Anfang [default]";
+$GLOBALS['TL_LANG']['responsive']['flexContent']['default'] = "- Standard -";
 $GLOBALS['TL_LANG']['responsive']['flexContent']['start'] = "Anfang [start]";
 $GLOBALS['TL_LANG']['responsive']['flexContent']['end'] = "Ende [end]";
 $GLOBALS['TL_LANG']['responsive']['flexContent']['center'] = "Mitte [center]";

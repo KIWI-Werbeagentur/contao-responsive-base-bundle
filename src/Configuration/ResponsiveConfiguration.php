@@ -108,14 +108,12 @@ abstract class ResponsiveConfiguration
 
     protected array $arrIcons = [
         'flexDirection' => [
-                'default' => "/bundles/kiwiresponsivebase/icons/flex-direction/flex-direction-row.svg",
                 'row' => "/bundles/kiwiresponsivebase/icons/flex-direction/flex-direction-row.svg",
                 'column' => "/bundles/kiwiresponsivebase/icons/flex-direction/flex-direction-column.svg",
                 'row-reverse' => "/bundles/kiwiresponsivebase/icons/flex-direction/flex-direction-row-reverse.svg",
                 'column-reverse' => "/bundles/kiwiresponsivebase/icons/flex-direction/flex-direction-column-reverse.svg",
         ],
         'flexItems' => [
-                'default' => "/bundles/kiwiresponsivebase/icons/flex-items/flex-items-stretch.svg",
                 'auto' => "/bundles/kiwiresponsivebase/icons/flex-items/flex-items-stretch.svg",
                 'stretch' => "/bundles/kiwiresponsivebase/icons/flex-items/flex-items-stretch.svg",
                 'start' => "/bundles/kiwiresponsivebase/icons/flex-items/flex-items-start.svg",
@@ -124,7 +122,6 @@ abstract class ResponsiveConfiguration
                 'baseline' => "/bundles/kiwiresponsivebase/icons/flex-items/flex-items-baseline.svg",
         ],
         'alignContent' => [
-                'default' => "/bundles/kiwiresponsivebase/icons/align-content/flex-content-start.svg",
                 'start' => "/bundles/kiwiresponsivebase/icons/align-content/flex-content-start.svg",
                 'center' => "/bundles/kiwiresponsivebase/icons/align-content/flex-content-center.svg",
                 'end' => "/bundles/kiwiresponsivebase/icons/align-content/flex-content-end.svg",
@@ -133,7 +130,6 @@ abstract class ResponsiveConfiguration
                 'space-between' => "/bundles/kiwiresponsivebase/icons/align-content/flex-content-space-between.svg",
         ],
         'justifyContent' => [
-                'default' => "/bundles/kiwiresponsivebase/icons/justify-content/flex-content-start.svg",
                 'start' => "/bundles/kiwiresponsivebase/icons/justify-content/flex-content-start.svg",
                 'center' => "/bundles/kiwiresponsivebase/icons/justify-content/flex-content-center.svg",
                 'end' => "/bundles/kiwiresponsivebase/icons/justify-content/flex-content-end.svg",
@@ -142,7 +138,6 @@ abstract class ResponsiveConfiguration
                 'space-between' => "/bundles/kiwiresponsivebase/icons/justify-content/flex-content-space-between.svg",
         ],
         'flexWrap' => [
-                'default' => "/bundles/kiwiresponsivebase/icons/flex-wrap/flex-wrap-wrap.svg",
                 'wrap' => "/bundles/kiwiresponsivebase/icons/flex-wrap/flex-wrap-wrap.svg",
                 'nowrap' => "/bundles/kiwiresponsivebase/icons/flex-wrap/flex-wrap-nowrap.svg",
                 'wrap-reverse' => "/bundles/kiwiresponsivebase/icons/flex-wrap/flex-wrap-wrap-reverse.svg",
