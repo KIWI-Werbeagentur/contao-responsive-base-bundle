@@ -123,6 +123,20 @@ class ResponsiveFrontendService implements ResetInterface
             }
 
             $excludeValues = $arrOptions['excludeValues'] ?? [];
+            unset($arrOptions['excludeValues']);
+
+            // The reset value maps to a class restoring the CSS default, which Bootstrap's
+            // utilities set with !important. It only renders where a smaller breakpoint set a
+            // class it has to cancel: without one it would be the first !important on the
+            // element and block theme rules from that breakpoint upward.
+            $strResetValue = $arrOptions['resetValue'] ?? null;
+            unset($arrOptions['resetValue']);
+            $blnOverridden = false;
+
+            if (null !== $strResetValue) {
+                $arrPositions = array_flip(array_keys($objConfig->arrBreakpoints));
+                uksort($arrValues, static fn ($a, $b) => ($arrPositions[$a] ?? PHP_INT_MAX) <=> ($arrPositions[$b] ?? PHP_INT_MAX));
+            }
 
             foreach ($arrValues as $strBreakpoint => $varValue) {
                 if (\in_array($varValue, $excludeValues, true)) {
@@ -142,18 +156,30 @@ class ResponsiveFrontendService implements ResetInterface
                     $strClass = $strMapping;
                 }
 
-                $strClass = str_replace(
-                    ['{{modifier}}', '{{value}}'],
-                    [$objConfig->arrBreakpoints[$strBreakpoint]['modifier'], $varValue],
-                    $strClass);
+                $arrOptions['modifier'] = $objConfig->arrBreakpoints[$strBreakpoint]['modifier'];
+                $arrOptions['value'] = $varValue;
 
                 $strClass = preg_replace_callback('/\{{(\w+)}}/', function ($match) use ($arrOptions) {
                     $matched = $match[0];
                     $name = $match[1];
-                    return isset($arrOptions[$name]) ? $arrOptions[$name] : $matched;
+                    return $arrOptions[$name] ?? $matched;
                 }, $strClass);
 
-                $arrClasses[] = $strClass;
+                if (null !== $strResetValue) {
+                    if ($strResetValue === (string) $varValue) {
+                        if (!$blnOverridden) {
+                            continue;
+                        }
+
+                        $blnOverridden = false;
+                    } elseif ($strClass !== '') {
+                        $blnOverridden = true;
+                    }
+                }
+
+                if ($strClass !== '') {
+                    $arrClasses[] = $strClass;
+                }
             }
         }
         return $arrClasses;
@@ -171,15 +197,15 @@ class ResponsiveFrontendService implements ResetInterface
 
     public function getOrderClasses($strData): array
     {
-        return $this->getResponsiveClasses($strData, 'varOrderClasses');
+        return $this->getResponsiveClasses($strData, 'varOrderClasses', ['resetValue' => ResponsiveConfiguration::FLEX_DEFAULT]);
     }
 
     public function getAlignSelfClasses($strData): array
     {
-        return $this->getResponsiveClasses($strData, 'varAlignSelfClasses');
+        return $this->getResponsiveClasses($strData, 'varAlignSelfClasses', ['resetValue' => ResponsiveConfiguration::FLEX_DEFAULT]);
     }
 
-    public function getSpacingClasses(string|null $strData, string $strDirection = ""): array
+    public function getSpacingClasses(?string $strData, string $strDirection = ""): array
     {
         return $this->getResponsiveClasses($strData, 'varSpacingClasses', [
             'direction'     => $strDirection,
@@ -192,7 +218,7 @@ class ResponsiveFrontendService implements ResetInterface
      * system, so this is identical to {@see self::getSpacingClasses()}; a layering
      * bundle (e.g. contao-bootstrap) overrides it to resolve the group partials.
      */
-    public function getGroupSpacingClasses(string|null $strData, string $strDirection = ""): array
+    public function getGroupSpacingClasses(?string $strData, string $strDirection = ""): array
     {
         return $this->getSpacingClasses($strData, $strDirection);
     }
@@ -202,7 +228,7 @@ class ResponsiveFrontendService implements ResetInterface
      * Allows {@see self::getAllContainerClasses()} to use the same single-arg spec shape as
      * the other aggregator methods.
      */
-    public function getSpacingTopClasses(string|null $strData): array
+    public function getSpacingTopClasses(?string $strData): array
     {
         return $this->getSpacingClasses($strData, 't');
     }
@@ -210,7 +236,7 @@ class ResponsiveFrontendService implements ResetInterface
     /**
      * Convenience wrapper around {@see self::getSpacingClasses()} for the bottom direction.
      */
-    public function getSpacingBottomClasses(string|null $strData): array
+    public function getSpacingBottomClasses(?string $strData): array
     {
         return $this->getSpacingClasses($strData, 'b');
     }
@@ -362,7 +388,7 @@ class ResponsiveFrontendService implements ResetInterface
      * @param string      $field            Name of the DCA field $strData was sourced from.
      * @param bool         $skipPaletteCheck Bypass the palette gate (typeless / already-gated callers).
      */
-    public function getContainerClasses($strData, ?string $type = null, ?string $table = null, string $field = 'responsiveContainer', bool $skipPaletteCheck = false): array
+    public function getContainerClasses(?string $strData, ?string $type = null, ?string $table = null, string $field = 'responsiveContainer', bool $skipPaletteCheck = false): array
     {
         if (!$strData) return [];
         [$table, $skipPaletteCheck] = $this->resolveTableArgument($table, $skipPaletteCheck, 'tl_content', __FUNCTION__);
@@ -414,29 +440,29 @@ class ResponsiveFrontendService implements ResetInterface
         return $arrClasses;
     }
 
-    public function getFlexDirectionClasses($strData): array
+    public function getFlexDirectionClasses(?string $strData): array
     {
-        return $this->getResponsiveClasses($strData, 'varFlexDirectionClasses');
+        return $this->getResponsiveClasses($strData, 'varFlexDirectionClasses', ['resetValue' => ResponsiveConfiguration::FLEX_DEFAULT]);
     }
 
-    public function getFlexWrapClasses($strData): array
+    public function getFlexWrapClasses(?string $strData): array
     {
-        return $this->getResponsiveClasses($strData, 'varFlexWrapClasses');
+        return $this->getResponsiveClasses($strData, 'varFlexWrapClasses', ['resetValue' => ResponsiveConfiguration::FLEX_DEFAULT]);
     }
 
-    public function getAlignItemsClasses($strData): array
+    public function getAlignItemsClasses(?string $strData): array
     {
-        return $this->getResponsiveClasses($strData, 'varAlignItemsClasses');
+        return $this->getResponsiveClasses($strData, 'varAlignItemsClasses', ['resetValue' => ResponsiveConfiguration::FLEX_DEFAULT]);
     }
 
-    public function getAlignContentClasses($strData): array
+    public function getAlignContentClasses(?string $strData): array
     {
-        return $this->getResponsiveClasses($strData, 'varAlignContentClasses');
+        return $this->getResponsiveClasses($strData, 'varAlignContentClasses', ['resetValue' => ResponsiveConfiguration::FLEX_DEFAULT]);
     }
 
-    public function getJustifyContentClasses($strData): array
+    public function getJustifyContentClasses(?string $strData): array
     {
-        return $this->getResponsiveClasses($strData, 'varJustifyContentClasses');
+        return $this->getResponsiveClasses($strData, 'varJustifyContentClasses', ['resetValue' => ResponsiveConfiguration::FLEX_DEFAULT]);
     }
 
     /**
