@@ -100,8 +100,10 @@ abstract class ResponsiveConfiguration
 
     protected array $arrOrder;
 
+    // A number: the base order field is a digit text field. contao-bootstrap, whose order select
+    // offers `default`, overrides it.
     protected array $arrOrderDefaults = [
-        'xs' => 'default',
+        'xs' => 0,
     ];
 
     protected array $arrIcons = [
