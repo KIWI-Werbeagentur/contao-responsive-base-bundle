@@ -30,10 +30,10 @@ abstract class ResponsiveConfiguration
     protected string $strContainerDefaultLayout;
 
     protected array $arrCols;
-    protected array $arrColsDefaults;
+    protected array $arrColsDefaults = [];
 
     protected array $arrOffsets;
-    protected array $arrOffsetsDefaults;
+    protected array $arrOffsetsDefaults = [];
 
     protected array $arrSpacings;
     protected array $arrSpacingTopDefaults;
