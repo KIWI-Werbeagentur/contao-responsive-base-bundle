@@ -35,6 +35,8 @@ $GLOBALS['TL_LANG']['responsive']['flexContent']['space-between'] = "Distributed
 $GLOBALS['TL_LANG']['responsive']['flexContent']['space-around'] = "Distributed with half space outside [space-around]";
 $GLOBALS['TL_LANG']['responsive']['flexContent']['space-evenly'] = "Distributed with space outside [space-evenly]";
 
+$GLOBALS['TL_LANG']['responsive']['flexContainer']['default'] = "Column element";
+
 $GLOBALS['TL_LANG']['responsive']['addResponsive'] = [
     0 => "Define responsive width",
 ];
