@@ -138,11 +138,8 @@ final class ObsoleteFlexValuesMigration extends AbstractMigration
         // The LIKE only narrows, the stored value must be the obsolete one
         return array_values(array_filter(
             $rows,
-            static fn (array $row): bool => \in_array(
-                self::FIELDS[$field],
-                (array) @unserialize((string) $row['value'], ['allowed_classes' => false]),
-                true,
-            ),
+            static fn (array $row): bool => \is_array($values = @unserialize((string) $row['value'], ['allowed_classes' => false]))
+                && \in_array(self::FIELDS[$field], $values, true),
         ));
     }
 
