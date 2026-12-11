@@ -388,7 +388,7 @@ class ResponsiveFrontendService implements ResetInterface
      * @param string      $field            Name of the DCA field $strData was sourced from.
      * @param bool         $skipPaletteCheck Bypass the palette gate (typeless / already-gated callers).
      */
-    public function getContainerClasses(?string $strData, ?string $type = null, ?string $table = null, string $field = 'responsiveContainer', bool $skipPaletteCheck = false, array $arrOptions = []): array
+    public function getContainerClasses(?string $strData, ?string $type = null, ?string $table = null, string $field = 'responsiveContainer', bool $skipPaletteCheck = false): array
     {
         if (!$strData) return [];
         [$table, $skipPaletteCheck] = $this->resolveTableArgument($table, $skipPaletteCheck, 'tl_content', __FUNCTION__);
