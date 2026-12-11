@@ -127,6 +127,7 @@ abstract class ResponsiveConfiguration
                 'center' => "/bundles/kiwiresponsivebase/icons/align-content/flex-content-center.svg",
                 'end' => "/bundles/kiwiresponsivebase/icons/align-content/flex-content-end.svg",
                 'space-around' => "/bundles/kiwiresponsivebase/icons/align-content/flex-content-space-around.svg",
+                'space-evenly' => "/bundles/kiwiresponsivebase/icons/align-content/flex-content-space-evenly.svg",
                 'space-between' => "/bundles/kiwiresponsivebase/icons/align-content/flex-content-space-between.svg",
         ],
         'justifyContent' => [
