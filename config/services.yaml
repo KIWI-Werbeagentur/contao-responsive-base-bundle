@@ -52,10 +52,7 @@ services:
       - '@.inner'
       - '@contao.framework'
   Kiwi\Contao\ResponsiveBaseBundle\DataContainer\IncludesListener: ~
-  Kiwi\Contao\ResponsiveBaseBundle\DataContainer\WrapperListener:
-    arguments:
-      $connection: '@database_connection'
-      $responsiveFrontendService: '@kiwi.contao.responsive.frontend'
+  Kiwi\Contao\ResponsiveBaseBundle\DataContainer\WrapperListener: ~
   Kiwi\Contao\ResponsiveBaseBundle\EventListener\LoadDataContainerListener: ~
   Kiwi\Contao\ResponsiveBaseBundle\EventListener\ParseTemplateListener: ~
   Kiwi\Contao\ResponsiveBaseBundle\EventListener\AlterSchemesScss: ~
